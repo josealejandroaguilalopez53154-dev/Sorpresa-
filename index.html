@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Presentación Romántica</title>
+  <style>
+    body {
+      font-family: 'Brush Script MT', cursive;
+      text-align: center;
+      background: linear-gradient(to bottom, #ffe6f0, #fff);
+      color: #5a005a;
+      padding: 20px;
+    }
+    .frase {
+      font-size: 1.8em;
+      margin: 25px 0;
+      display: inline-block;
+      white-space: pre-wrap;
+    }
+    img {
+      max-width: 90%;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      margin: 25px 0;
+    }
+    button {
+      background: #d46ad4;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border-radius: 15px;
+      cursor: pointer;
+      font-family: 'Georgia', serif;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #a64ca6;
+      transform: scale(1.05);
+    }
+    #sorpresa {
+      display: none;
+      margin-top: 30px;
+      animation: fadeIn 2s;
+    }
+    audio {
+      margin-top: 20px;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    .scatter span {
+      display: inline-block;
+      opacity: 0;
+      transform: translate(
+        calc(-100px + 200px * var(--randX)), 
+        calc(-100px + 200px * var(--randY))
+      );
+      animation: appear 0.8s forwards;
+    }
+    @keyframes appear {
+      to {
+        opacity: 1;
+        transform: translate(0,0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Frase inicial -->
+  <div class="frase scatter" id="frase1">
+    ‎𝑭𝒆𝒍𝒊𝒛 𝟑 𝒎𝒆𝒔𝒆𝒔 𝒅𝒆 𝒏𝒐𝒗𝒊𝒐𝒔 𝒎𝒊 𝒂𝒎𝒐𝒓 💜 
+       ‎09/01/2026
+  </div>
+
+  <!-- Primera foto -->
+  <img src="foto1.jpg" alt="Nuestra primera foto">
+
+  <!-- Segunda frase -->
+  <div class="frase scatter" id="frase2">
+    Ya son 3 meses ya mi amor 💜 Quién lo diría:😯 hemos sobrevivido a mis dramas🎭, tus bromas 😋 y nuestras discusiones tontas 😡🤬 y seguimos riéndonos juntos👩🏼‍❤️‍👨🏼.
+    Gracias por hacer que cada día sea divertido🙃, por tus locuras 🤪 que se vuelven mis favoritas 🙂‍↕️ y por enseñarme que amar también puede ser una aventura llena de risas.
+    Sigamos coleccionando momentos absurdos pero felices, y que la risa nunca nos falte. Te amo.💜🤏🐟
+  </div>
+
+  <!-- Botón sorpresa -->
+  <button onclick="mostrarSorpresa()">Toca aquí mi amor 💜</button>
+
+  <!-- Contenido sorpresa -->
+  <div id="sorpresa">
+    <img src="foto2.jpg" alt="Nuestra segunda foto">
+    <audio id="miCancion">
+      <source src="cancion.mp3" type="audio/mpeg">
+      <source src="cancion.ogg" type="audio/ogg">
+      Tu navegador no soporta audio.
+    </audio>
+    <div class="frase scatter" id="frase3">
+      𝑬𝒓𝒆𝒔 𝒍𝒐 𝒎𝒂𝒔 𝒃𝒐𝒏𝒊𝒕𝒐 𝒒 𝒎𝒆 𝒉𝒂 𝒑𝒐𝒅𝒊𝒅𝒐 𝒑𝒂𝒔𝒂𝒓 𝒆𝒏 𝒎𝒊 𝒗𝒊𝒅𝒂 💜 𝒕 𝒂𝒎𝒐 🤏🐟
+    </div>
+  </div>
+
+  <script>
+    function mostrarSorpresa() {
+      document.getElementById("sorpresa").style.display = "block";
+      animarTexto("frase3");
+      // Reproducir música automáticamente al pulsar el botón
+      const audio = document.getElementById("miCancion");
+      audio.play();
+    }
+
+    function animarTexto(id) {
+      const el = document.getElementById(id);
+      const texto = el.innerText;
+      el.innerHTML = "";
+      [...texto].forEach((letra, i) => {
+        const span = document.createElement("span");
+        span.textContent = letra;
+        span.style.setProperty("--randX", Math.random());
+        span.style.setProperty("--randY", Math.random());
+        span.style.animationDelay = (i * 0.05) + "s";
+        el.appendChild(span);
+      });
+    }
+
+    // Animar frases iniciales
+    animarTexto("frase1");
+    animarTexto("frase2");
+  </script>
+
+</body>
+</html>
